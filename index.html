@@ -3,114 +3,107 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>absol デジタル名刺</title>
+  <title>absol</title>
   <style>
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
-      padding: 20px 16px 40px;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 0;
       background: #fdf6f9;
-      color: #2b2330;
-      text-align: center;
+      min-height: 100dvh;
     }
-    .wrap {
-      max-width: 440px;
-      margin: 0 auto;
+    .page {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
     }
-    /* 名刺画像だけのエリア（ボタンはここに含まれません） */
-    .card-area {
-      margin-bottom: 12px;
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      line-height: 0;
     }
-    .card-img {
+    .card img {
       width: 100%;
       height: auto;
-      border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(70, 35, 65, 0.14);
       display: block;
+      border-radius: 14px;
+      -webkit-touch-callout: default;
     }
-    .note {
-      font-size: 12px;
-      color: #6b5d73;
-      margin: 0 0 16px;
-    }
-    /* ボタンエリア */
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .btn {
+
+    /* 画像上の文字列に重ねる透明リンク（必要に応じて % を微調整） */
+    .hit {
+      position: absolute;
       display: block;
-      width: 100%;
-      box-sizing: border-box;
-      padding: 14px 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
+      border-radius: 6px;
+      /* 位置合わせするときは一時的に rgba(255, 0, 128, 0.25) にすると分かりやすい */
+      background: transparent;
     }
-    .btn-save {
-      background: #c96b96;
-      color: #fff;
-      border: 0;
+    .hit-main {
+      top: 66.5%;
+      left: 13%;
+      width: 42%;
+      height: 4.2%;
     }
-    .btn-x {
-      background: #fff;
+    .hit-sub {
+      top: 72.5%;
+      left: 13%;
+      width: 34%;
+      height: 4.2%;
+    }
+
+    /* キャラの横あたりに置く小さな保存アイコン */
+    .save-btn {
+      position: absolute;
+      top: 58%;
+      right: 4%;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.88);
       color: #2b2330;
-      border: 1.5px solid #d9c5d4;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(43, 35, 48, 0.18);
+      backdrop-filter: blur(4px);
     }
-    .qr-box {
-      margin-top: 24px;
-      padding: 16px;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid #eadbe6;
-    }
-    .qr-box img {
-      width: 180px;
-      height: 180px;
-      display: block;
-      margin: 8px auto 0;
+    .save-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <!-- ▼ ここが保存される元画像だけのエリア -->
-    <div class="card-area">
-      <img class="card-img" src="IMG_5914.PNG" alt="absol 名刺" />
+  <main class="page">
+    <div class="card">
+      <img src="IMG_5914.PNG" alt="absol" />
+
+      <a
+        class="hit hit-main"
+        href="https://x.com/siopom032015?s=11&t=IgbaJLuvzM0-rJbfEXuUjA"
+        target="_blank"
+        rel="noopener"
+        aria-label="@siopom032015"
+      ></a>
+
+      <a
+        class="hit hit-sub"
+        href="https://x.com/imas_ab?s=11&t=IgbaJLuvzM0-rJbfEXuUjA"
+        target="_blank"
+        rel="noopener"
+        aria-label="@Imas_ab"
+      ></a>
+
+      <a class="save-btn" href="IMG_5914.PNG" download="absol_meishi.png" aria-label="画像を保存">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z" />
+        </svg>
+      </a>
     </div>
-
-    <p class="note">iPhone/Safariは上の画像を長押し →「写真に追加」でも保存できます。</p>
-
-    <!-- ▼ ここは画像に含まれないボタンエリア -->
-    <div class="actions">
-      <a class="btn btn-save" href="IMG_5914.PNG" download="absol_meishi.jpg">
-        名刺画像を保存する
-      </a>
-
-      <!-- 後で送ってくれるURLに書き換える -->
-      <a class="btn btn-x" href="https://x.com/siopom032015?s=11&t=IgbaJLuvzM0-rJbfEXuUjA" target="_blank" rel="noopener">
-        📕 @siopom032015
-      </a>
-      <a class="btn btn-x" href="https://x.com/imas_ab?s=11&t=IgbaJLuvzM0-rJbfEXuUjA" target="_blank" rel="noopener">
-        🔑 @Imas_ab
-      </a>
-    </div>
-
-    <section class="qr-box">
-      <div style="font-size:13px;font-weight:700;">このページを開くQRコード</div>
-      <img id="qr" alt="QRコード" />
-    </section>
   </main>
-
-  <script>
-    const PAGE_URL = location.href;
-    const targetUrl = PAGE_URL.startsWith("http") ? PAGE_URL : "https://example.com/";
-    document.getElementById("qr").src =
-      "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" +
-      encodeURIComponent(targetUrl);
-  </script>
 </body>
 </html>
