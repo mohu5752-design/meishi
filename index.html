@@ -38,7 +38,6 @@
       position: absolute;
       display: block;
       border-radius: 6px;
-      /* 位置合わせするときは一時的に rgba(255, 0, 128, 0.25) にすると分かりやすい */
       background: transparent;
     }
     .hit-main {
@@ -54,21 +53,23 @@
       height: 4.2%;
     }
 
-    /* 2つのハイパーリンクより下あたりに置く保存アイコン */
+    /* 左下角に置く保存/共有アイコン */
     .save-btn {
       position: absolute;
-      top: 80%;
-      right: 5%;
+      left: 14px;
+      bottom: 14px;
       width: 42px;
       height: 42px;
       border-radius: 999px;
+      border: 0;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #2b2330;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(43, 35, 48, 0.18);
+      box-shadow: 0 4px 12px rgba(43, 35, 48, 0.2);
       backdrop-filter: blur(4px);
+      cursor: pointer;
     }
     .save-btn svg {
       width: 18px;
@@ -80,7 +81,7 @@
 <body>
   <main class="page">
     <div class="card">
-      <img src="IMG_5914.PNG" alt="absol" />
+      <img id="cardImg" src="IMG_5914.PNG" alt="absol" />
 
       <a
         class="hit hit-main"
@@ -98,12 +99,44 @@
         aria-label="@Imas_ab"
       ></a>
 
-      <a class="save-btn" href="IMG_5914.PNG" download="absol_meishi.png" aria-label="画像を保存">
+      <button id="saveBtn" class="save-btn" type="button" aria-label="画像を保存または共有">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z" />
         </svg>
-      </a>
+      </button>
     </div>
   </main>
+
+  <script>
+    const saveBtn = document.getElementById("saveBtn");
+    const imgSrc = "IMG_5914.PNG";
+    const fileName = "absol_meishi.png";
+
+    function fallbackDownload() {
+      const a = document.createElement("a");
+      a.href = imgSrc;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    saveBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.canShare && navigator.share) {
+          const res = await fetch(imgSrc, { cache: "no-store" });
+          const blob = await res.blob();
+          const file = new File([blob], fileName, { type: blob.type || "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file] });
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      fallbackDownload();
+    });
+  </script>
 </body>
 </html>
